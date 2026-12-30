@@ -1,24 +1,24 @@
 const board = document.querySelector('#board-grid');
 const cellheight = 30;
 const cellWidth = 30;
+const cols = Math.floor(board.clientWidth / cellWidth);
+const rows = Math.floor(board.clientHeight / cellheight);
 let cells = []
 let direction = 'right'
 
 document.addEventListener("keydown" , (e)=>{
   // console.log(e.key)
-  if(e.key === "ArrowLeft")
+  if(e.key === "ArrowLeft" && direction != 'right')
       direction = 'left'
-  else if(e.key === "ArrowRight")
+  else if(e.key === "ArrowRight" && direction != 'left')
       direction = 'right'
-  else if(e.key === 'ArrowUp')
+  else if(e.key === 'ArrowUp' && direction != 'down')
       direction = 'up'
-  else  
+  else if(e.key === 'ArrowDown' && direction != 'up')  
       direction = 'down'
 })
 
 function renderBoard() {
-  const cols = Math.floor(board.clientWidth / cellWidth);
-  const rows = Math.floor(board.clientHeight / cellheight);
 
   if (cols < 1 || rows < 1) return;
 
@@ -48,7 +48,8 @@ function renderSnake() {
 }
 
 renderBoard();
-setInterval(() => {
+
+let intervalId = setInterval(() => {
   let index = 0;
   snake.forEach((part) => {
     if (index === 0) {
@@ -59,8 +60,9 @@ setInterval(() => {
     }
     index++;
   })
-
+  
   let head = null
+  
   if (direction === 'down') {
     head = { x: snake[0].x + 1, y: snake[0].y }
   }
@@ -75,6 +77,12 @@ setInterval(() => {
   }
   snake.unshift(head)
   snake.pop()
-   
+  
+  if(head.x <  0 || head.x >= rows || head.y < 0 || head.y >= cols){
+    alert("gameover lala");
+    clearInterval(intervalId)
+    return // this is to avoid renderSnake()
+  }
+  
   renderSnake()
 }, 200);

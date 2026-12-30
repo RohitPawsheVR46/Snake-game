@@ -54,3 +54,9 @@ body {
   grid-template-rows: repeat(auto-fill,minmax(30px,1fr));
 
 }
+.snake{
+  background-color: rgb(8, 214, 8);
+}
+.snakeHead{
+  background-color: rgb(2, 84, 2);
+}

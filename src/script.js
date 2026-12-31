@@ -6,16 +6,25 @@ const rows = Math.floor(board.clientHeight / cellheight);
 let cells = []
 let direction = 'right'
 
-document.addEventListener("keydown" , (e)=>{
+let min = 0;
+let row = rows - 1;
+let col = cols - 1;
+let fruit_pos = {
+      x: Math.floor(Math.random() * rows),
+      y: Math.floor(Math.random() * cols)
+    };
+// this will generate random values for x and y 
+
+document.addEventListener("keydown", (e) => {
   // console.log(e.key)
-  if(e.key === "ArrowLeft" && direction != 'right')
-      direction = 'left'
-  else if(e.key === "ArrowRight" && direction != 'left')
-      direction = 'right'
-  else if(e.key === 'ArrowUp' && direction != 'down')
-      direction = 'up'
-  else if(e.key === 'ArrowDown' && direction != 'up')  
-      direction = 'down'
+  if (e.key === "ArrowLeft" && direction != 'right')
+    direction = 'left'
+  else if (e.key === "ArrowRight" && direction != 'left')
+    direction = 'right'
+  else if (e.key === 'ArrowUp' && direction != 'down')
+    direction = 'up'
+  else if (e.key === 'ArrowDown' && direction != 'up')
+    direction = 'down'
 })
 
 function renderBoard() {
@@ -60,29 +69,49 @@ let intervalId = setInterval(() => {
     }
     index++;
   })
-  
+
   let head = null
-  
+
   if (direction === 'down') {
     head = { x: snake[0].x + 1, y: snake[0].y }
   }
-  else if(direction === 'up'){
-    head = {x: snake[0].x -1, y:snake[0].y };
+  else if (direction === 'up') {
+    head = { x: snake[0].x - 1, y: snake[0].y };
   }
-  else if(direction === 'left'){
-    head = {x: snake[0].x, y:snake[0].y -1}
+  else if (direction === 'left') {
+    head = { x: snake[0].x, y: snake[0].y - 1 }
   }
-  else{
-    head = {x:snake[0].x, y:snake[0].y +1}
+  else {
+    head = { x: snake[0].x, y: snake[0].y + 1 }
   }
-  snake.unshift(head)
-  snake.pop()
-  
-  if(head.x <  0 || head.x >= rows || head.y < 0 || head.y >= cols){
+  snake.unshift(head)  // adds an element at the start of the array.
+
+
+  if (head.x === fruit_pos.x && head.y === fruit_pos.y) {
+    // snake ate the fruit , then dont remove the tail,
+    // the tail remains as it is , so it looks one more cell is added
+    faal.classList.remove("fruit")
+    fruit_pos = {
+      x: Math.floor(Math.random() * rows),
+      y: Math.floor(Math.random() * cols)
+    };
+    renderFruit()
+  }
+  else {
+    snake.pop()   // removes last element from the array.
+  }
+
+  if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols) {
     alert("gameover lala");
     clearInterval(intervalId)
     return // this is to avoid renderSnake()
   }
-  
+
   renderSnake()
 }, 200);
+let faal = null
+function renderFruit(){
+  faal = cells[`${fruit_pos.x}-${fruit_pos.y}`];
+  faal.classList.add("fruit")
+}
+renderFruit()

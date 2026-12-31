@@ -341,6 +341,9 @@ body {
 .snakeHead {
   background-color: rgb(2, 84, 2);
 }
+.fruit {
+  background-color: red;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;

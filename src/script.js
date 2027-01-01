@@ -5,14 +5,21 @@ const cols = Math.floor(board.clientWidth / cellWidth);
 const rows = Math.floor(board.clientHeight / cellheight);
 let cells = []
 let direction = 'right'
+const score = document.querySelector("#score")
+let score_count = 0;
+const High_score = document.querySelector("#high-score")
+if(localStorage.getItem("high_score")){
+  High_score.textContent = JSON.parse(localStorage.getItem("high_score"))
+}
+
 
 let min = 0;
 let row = rows - 1;
 let col = cols - 1;
 let fruit_pos = {
-      x: Math.floor(Math.random() * rows),
-      y: Math.floor(Math.random() * cols)
-    };
+  x: Math.floor(Math.random() * rows),
+  y: Math.floor(Math.random() * cols)
+};
 // this will generate random values for x and y 
 
 document.addEventListener("keydown", (e) => {
@@ -95,6 +102,10 @@ let intervalId = setInterval(() => {
       x: Math.floor(Math.random() * rows),
       y: Math.floor(Math.random() * cols)
     };
+    score_count++
+    score.textContent = score_count;
+    localStorage.setItem("high_score", Math.max(score_count, JSON.parse(localStorage.getItem("high_score"))))
+    High_score.textContent = JSON.parse(localStorage.getItem("high_score"))
     renderFruit()
   }
   else {
@@ -110,7 +121,7 @@ let intervalId = setInterval(() => {
   renderSnake()
 }, 200);
 let faal = null
-function renderFruit(){
+function renderFruit() {
   faal = cells[`${fruit_pos.x}-${fruit_pos.y}`];
   faal.classList.add("fruit")
 }

@@ -17,6 +17,10 @@ if(localStorage.getItem("high_score")){
 }
 startHighScore.textContent = High_score.textContent;
 
+const Timer = document.querySelector("#time")
+let timer = '00:00'
+
+
 
 let min = 0;
 let row = rows - 1;
@@ -71,12 +75,29 @@ function renderSnake() {
 renderBoard();
 
 let intervalId = null;
+let timerID = null;
 function startGame() {
   if (intervalId !== null) return;
   document.querySelector('#start-screen').classList.add('hidden');
   gameOverScreen.classList.add('hidden');
   gameOverScreen.classList.remove('grid');
   renderSnake();
+
+  //timer 
+timerID = setInterval(() => {
+  let [minutes,seconds] = timer.split(':').map(Number)  
+  if(seconds >= 59){
+    seconds=0;
+    minutes++;
+  }
+  else{
+    seconds++;
+  }
+  timer = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`
+  Timer.textContent = timer
+}, 1000);
+
+
   intervalId = setInterval(() => {
   let index = 0;
   snake.forEach((part) => {
@@ -126,6 +147,8 @@ function startGame() {
 
   if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols) {
     clearInterval(intervalId)
+  clearInterval(timerID)
+
     intervalId = null;
     gameOverScore.textContent = score_count;
     gameOverHighScore.textContent = High_score.textContent;
@@ -152,6 +175,8 @@ document.querySelector('#replay-button').addEventListener('click', () => {
   direction = 'right';
   score_count = 0;
   score.textContent = '0';
+ timer = '00:00'
+
   fruit_pos = {
     x: Math.floor(Math.random() * rows),
     y: Math.floor(Math.random() * cols)

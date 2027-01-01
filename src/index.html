@@ -38,6 +38,23 @@
             </div>
           </div>
         </div>
+        <div id="gameover-screen" class="absolute inset-0 z-20 hidden place-items-center bg-black/65 p-4" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+          <div class="w-full max-w-[360px] border border-emerald-900 bg-[#0b100d] font-mono">
+            <div class="flex items-center justify-between border-b border-emerald-950 px-5 py-3">
+              <span class="text-xs font-semibold tracking-[0.16em] text-emerald-300">SAAP HAI TU</span>
+              <span class="text-[10px] uppercase tracking-wider text-white/40">run complete</span>
+            </div>
+            <div class="px-5 pb-5 pt-6">
+              <h2 id="gameover-title" class="text-[26px] font-semibold tracking-tight text-white">Game over<span class="text-emerald-400">.</span></h2>
+              <p class="mt-2 text-xs text-white/45">Good run. Want another?</p>
+              <div class="mt-5 grid grid-cols-2 border-y border-emerald-950 py-3 text-xs">
+                <div><p class="uppercase tracking-wider text-white/40">Score</p><p id="gameover-score" class="mt-1 font-semibold tabular-nums text-white">0</p></div>
+                <div class="text-right"><p class="uppercase tracking-wider text-white/40">High score</p><p id="gameover-high-score" class="mt-1 font-semibold tabular-nums text-emerald-300">0</p></div>
+              </div>
+              <button id="replay-button" type="button" class="mt-4 flex w-full items-center justify-between border border-emerald-500 bg-emerald-500 px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#071008] transition hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"><span>Play again</span><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   </body>

@@ -9,6 +9,9 @@ const score = document.querySelector("#score")
 let score_count = 0;
 const High_score = document.querySelector("#high-score")
 const startHighScore = document.querySelector("#start-high-score")
+const gameOverScreen = document.querySelector('#gameover-screen')
+const gameOverScore = document.querySelector('#gameover-score')
+const gameOverHighScore = document.querySelector('#gameover-high-score')
 if(localStorage.getItem("high_score")){
   High_score.textContent = JSON.parse(localStorage.getItem("high_score"))
 }
@@ -71,6 +74,8 @@ let intervalId = null;
 function startGame() {
   if (intervalId !== null) return;
   document.querySelector('#start-screen').classList.add('hidden');
+  gameOverScreen.classList.add('hidden');
+  gameOverScreen.classList.remove('grid');
   renderSnake();
   intervalId = setInterval(() => {
   let index = 0;
@@ -120,8 +125,12 @@ function startGame() {
   }
 
   if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols) {
-    alert("gameover lala");
     clearInterval(intervalId)
+    intervalId = null;
+    gameOverScore.textContent = score_count;
+    gameOverHighScore.textContent = High_score.textContent;
+    gameOverScreen.classList.remove('hidden');
+    gameOverScreen.classList.add('grid');
     return // this is to avoid renderSnake()
   }
 
@@ -136,3 +145,18 @@ function renderFruit() {
 renderFruit()
 
 document.querySelector('#start-button').addEventListener('click', startGame);
+
+document.querySelector('#replay-button').addEventListener('click', () => {
+  Object.values(cells).forEach((cell) => cell.classList.remove('snake', 'snakeHead', 'fruit'));
+  snake = [{ x: 2, y: 3 }, { x: 2, y: 4 }, { x: 2, y: 5 }];
+  direction = 'right';
+  score_count = 0;
+  score.textContent = '0';
+  fruit_pos = {
+    x: Math.floor(Math.random() * rows),
+    y: Math.floor(Math.random() * cols)
+  };
+  faal = null;
+  renderFruit();
+  startGame();
+});

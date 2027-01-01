@@ -8,9 +8,11 @@ let direction = 'right'
 const score = document.querySelector("#score")
 let score_count = 0;
 const High_score = document.querySelector("#high-score")
+const startHighScore = document.querySelector("#start-high-score")
 if(localStorage.getItem("high_score")){
   High_score.textContent = JSON.parse(localStorage.getItem("high_score"))
 }
+startHighScore.textContent = High_score.textContent;
 
 
 let min = 0;
@@ -65,7 +67,12 @@ function renderSnake() {
 
 renderBoard();
 
-let intervalId = setInterval(() => {
+let intervalId = null;
+function startGame() {
+  if (intervalId !== null) return;
+  document.querySelector('#start-screen').classList.add('hidden');
+  renderSnake();
+  intervalId = setInterval(() => {
   let index = 0;
   snake.forEach((part) => {
     if (index === 0) {
@@ -119,10 +126,13 @@ let intervalId = setInterval(() => {
   }
 
   renderSnake()
-}, 200);
+  }, 200);
+}
 let faal = null
 function renderFruit() {
   faal = cells[`${fruit_pos.x}-${fruit_pos.y}`];
   faal.classList.add("fruit")
 }
 renderFruit()
+
+document.querySelector('#start-button').addEventListener('click', startGame);
